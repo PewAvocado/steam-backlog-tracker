@@ -32,4 +32,27 @@ export const gameRepository = {
       where: { id },
     });
   },
+
+  async findExistingSteamIds() {
+    return prisma.game.findMany({
+      where: { steam_appid: { not: null } },
+      select: { steam_appid: true },
+    });
+  },
+
+  async upsertFromSteam(data: { steam_appid: number; name: string; playtime_minutes: number }) {
+    return prisma.game.upsert({
+      where: { steam_appid: data.steam_appid },
+      update: {
+        name: data.name,
+        playtime_minutes: data.playtime_minutes,
+      },
+      create: {
+        steam_appid: data.steam_appid,
+        name: data.name,
+        playtime_minutes: data.playtime_minutes,
+        source: "steam",
+      },
+    });
+  },
 };

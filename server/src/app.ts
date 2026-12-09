@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import { gameRouter } from "./routes/game.routes";
 import { AppError } from "./errors/app.error";
+import { syncRouter } from "./routes/sync.routes";
 
 export const app = express();
 
@@ -13,6 +14,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/games", gameRouter);
+app.use("/api/sync", syncRouter);
 
 app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   void _next;
